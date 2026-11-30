@@ -864,14 +864,49 @@
      "type": "lecture",
      "url": "https://www.youtube.com/results?search_query=Ellen+Meiksins+Wood+origin+of+capitalism+lecture"
     }
+   ],
+   "focus": [
+    "GBR"
+   ],
+   "model": "Agrarian capitalism to the first industrial nation",
+   "mechanisms": [
+    "Enclosure and market-dependent tenant farming",
+    "Colonial markets, slavery and cotton",
+    "Coal, steam and the factory"
+   ],
+   "timeline": [
+    [
+     1820,
+     "The Industrial Revolution in full swing: cotton mills, coal and steam"
+    ],
+    [
+     1846,
+     "Repeal of the Corn Laws: Britain bets on free trade"
+    ],
+    [
+     1900,
+     "Around 1900: falling behind the United States and Germany in the new industries"
+    ],
+    [
+     1948,
+     "The welfare state: the NHS and nationalized industries"
+    ],
+    [
+     1979,
+     "Thatcher: privatization, the defeat of the unions, finance first"
+    ],
+    [
+     2008,
+     "Financial crisis, then a decade of austerity"
+    ]
    ]
   },
   {
    "name": "Slavery, cotton and the Atlantic",
    "countries": [
-    "USA",
+    "BRA",
     "GBR",
-    "BRA"
+    "USA"
    ],
    "q": "How much did slavery build industrial capitalism?",
    "works": [
@@ -908,11 +943,36 @@
      "type": "lecture",
      "url": "https://www.youtube.com/results?search_query=Sven+Beckert+Empire+of+Cotton+lecture"
     }
+   ],
+   "focus": [
+    "BRA",
+    "USA"
+   ],
+   "model": "Slave plantations feeding industrial capitalism",
+   "mechanisms": [
+    "Plantation slavery producing cotton, sugar and coffee",
+    "Atlantic trade and credit flowing to Britain",
+    "Abolition followed by debt peonage and sharecropping"
+   ],
+   "timeline": [
+    [
+     1833,
+     "Slavery abolished in the British Empire"
+    ],
+    [
+     1865,
+     "Slavery abolished in the United States"
+    ],
+    [
+     1888,
+     "Brazil abolishes slavery, the last country in the Americas"
+    ]
    ]
   },
   {
    "name": "The United States",
    "countries": [
+    "GBR",
     "USA"
    ],
    "q": "How did a settler colony become the center of world capitalism?",
@@ -945,6 +1005,42 @@
      "type": "book",
      "url": "https://openlibrary.org/search?q=The+Rise+and+Fall+of+American+Growth+Robert+J.+Gordon"
     }
+   ],
+   "focus": [
+    "USA",
+    "GBR"
+   ],
+   "model": "Settler capitalism to world hegemon",
+   "mechanisms": [
+    "Land taken from Native nations",
+    "Slavery, then high tariffs to protect new industry",
+    "Mass production for a continental market"
+   ],
+   "timeline": [
+    [
+     1865,
+     "Civil War ends slavery"
+    ],
+    [
+     1869,
+     "Transcontinental railroad completed"
+    ],
+    [
+     1929,
+     "The crash, then the Great Depression"
+    ],
+    [
+     1933,
+     "The New Deal"
+    ],
+    [
+     1971,
+     "Nixon ends the dollar’s link to gold"
+    ],
+    [
+     2008,
+     "Global financial crisis"
+    ]
    ]
   },
   {
@@ -984,6 +1080,42 @@
      "type": "book",
      "url": "https://openlibrary.org/search?q=The+Wages+of+Destruction+Adam+Tooze"
     }
+   ],
+   "focus": [
+    "DEU",
+    "GBR"
+   ],
+   "model": "Catching up with banks, tariffs and the state",
+   "mechanisms": [
+    "A customs union, then tariffs on iron and grain",
+    "Big banks financing heavy industry",
+    "State investment in schools, science and railways"
+   ],
+   "timeline": [
+    [
+     1834,
+     "The Zollverein customs union"
+    ],
+    [
+     1871,
+     "Unification under Prussia"
+    ],
+    [
+     1923,
+     "Hyperinflation"
+    ],
+    [
+     1933,
+     "The Nazi rearmament economy"
+    ],
+    [
+     1948,
+     "Currency reform, then the 1950s “economic miracle”"
+    ],
+    [
+     1990,
+     "Reunification"
+    ]
    ]
   },
   {
@@ -1027,6 +1159,45 @@
      "type": "lecture",
      "url": "https://www.youtube.com/results?search_query=Soviet+economy+history+lecture+planning"
     }
+   ],
+   "focus": [
+    "RUS"
+   ],
+   "model": "Planned industrialization, then collapse and shock therapy",
+   "mechanisms": [
+    "State ownership and central planning",
+    "Forced collectivization to squeeze farming for industry",
+    "Heavy industry and armaments first"
+   ],
+   "timeline": [
+    [
+     1861,
+     "Emancipation of the serfs"
+    ],
+    [
+     1917,
+     "The revolution"
+    ],
+    [
+     1921,
+     "The New Economic Policy"
+    ],
+    [
+     1928,
+     "The first Five-Year Plan; collectivization follows"
+    ],
+    [
+     1932,
+     "Famine, 1932–33"
+    ],
+    [
+     1991,
+     "The Soviet Union dissolves"
+    ],
+    [
+     1992,
+     "Shock therapy; output collapses through the 1990s"
+    ]
    ]
   },
   {
@@ -1051,15 +1222,46 @@
      "type": "book",
      "url": "https://openlibrary.org/search?q=A+Modern+History+of+Japan+Andrew+Gordon"
     }
+   ],
+   "focus": [
+    "JPN"
+   ],
+   "model": "The first non-Western industrializer, guided by the state",
+   "mechanisms": [
+    "State-guided industrial policy",
+    "Land reform after 1945",
+    "Exports from protected home markets"
+   ],
+   "timeline": [
+    [
+     1868,
+     "The Meiji Restoration"
+    ],
+    [
+     1946,
+     "US occupation; land reform breaks the landlords"
+    ],
+    [
+     1955,
+     "High-speed growth begins, lasting to 1973"
+    ],
+    [
+     1985,
+     "The Plaza Accord drives up the yen"
+    ],
+    [
+     1990,
+     "The bubble bursts: the lost decades"
+    ]
    ]
   },
   {
    "name": "South Korea and Taiwan",
    "countries": [
+    "GHA",
     "KOR",
-    "TWN",
     "PRK",
-    "GHA"
+    "TWN"
    ],
    "q": "Markets or the state: what made the East Asian “miracles”?",
    "works": [
@@ -1096,6 +1298,38 @@
      "type": "lecture",
      "url": "https://www.youtube.com/results?search_query=Ha-Joon+Chang+Kicking+Away+the+Ladder+lecture"
     }
+   ],
+   "focus": [
+    "KOR",
+    "TWN"
+   ],
+   "model": "The developmental state",
+   "mechanisms": [
+    "Land reform that broke the landlord class",
+    "Cheap credit in exchange for export targets",
+    "State control of the banks"
+   ],
+   "timeline": [
+    [
+     1950,
+     "Land reform, after Japanese colonial rule (1910–45)"
+    ],
+    [
+     1961,
+     "Park Chung-hee’s coup; the export drive"
+    ],
+    [
+     1973,
+     "The heavy and chemical industry push"
+    ],
+    [
+     1987,
+     "Democratization and a great wave of strikes"
+    ],
+    [
+     1997,
+     "Asian financial crisis"
+    ]
    ]
   },
   {
@@ -1139,14 +1373,46 @@
      "type": "lecture",
      "url": "https://www.youtube.com/results?search_query=Isabella+Weber+How+China+Escaped+Shock+Therapy+talk"
     }
+   ],
+   "focus": [
+    "CHN",
+    "IND"
+   ],
+   "model": "Revolution, then market reform without shock therapy",
+   "mechanisms": [
+    "Land reform, literacy and public health under Mao",
+    "Gradual “dual-track” price reform",
+    "Export factories and state-owned banks"
+   ],
+   "timeline": [
+    [
+     1949,
+     "The revolution"
+    ],
+    [
+     1958,
+     "Great Leap Forward and famine, 1958–62"
+    ],
+    [
+     1978,
+     "Reform and opening begins"
+    ],
+    [
+     1992,
+     "Deng’s southern tour relaunches reform"
+    ],
+    [
+     2001,
+     "Joins the World Trade Organization"
+    ]
    ]
   },
   {
    "name": "India and South Asia",
    "countries": [
+    "BGD",
     "IND",
-    "PAK",
-    "BGD"
+    "PAK"
    ],
    "q": "What did colonial rule drain, and what did planning and liberalization build?",
    "works": [
@@ -1176,15 +1442,46 @@
      "type": "lecture",
      "url": "https://www.youtube.com/results?search_query=Utsa+Patnaik+colonial+drain+lecture"
     }
+   ],
+   "focus": [
+    "IND"
+   ],
+   "model": "Colonial drain, planning, then liberalization",
+   "mechanisms": [
+    "Colonial tribute drained abroad",
+    "Planned heavy industry after independence",
+    "Liberalization and a service-led boom"
+   ],
+   "timeline": [
+    [
+     1858,
+     "Rule passes from the East India Company to the British Crown"
+    ],
+    [
+     1947,
+     "Independence and partition"
+    ],
+    [
+     1951,
+     "The first Five-Year Plan"
+    ],
+    [
+     1966,
+     "The Green Revolution in farming"
+    ],
+    [
+     1991,
+     "Balance-of-payments crisis and liberalization"
+    ]
    ]
   },
   {
    "name": "Latin America",
    "countries": [
-    "BRA",
     "ARG",
-    "MEX",
-    "CHL"
+    "BRA",
+    "CHL",
+    "MEX"
    ],
    "q": "Why did import substitution rise, and why did the debt crisis end it?",
    "works": [
@@ -1217,17 +1514,54 @@
      "type": "book",
      "url": "https://openlibrary.org/search?q=Pinochet%E2%80%99s+Economists+Juan+Gabriel+Vald%C3%A9s"
     }
+   ],
+   "focus": [
+    "ARG",
+    "BRA",
+    "CHL"
+   ],
+   "model": "Commodity booms, import substitution, debt and adjustment",
+   "mechanisms": [
+    "Exporting raw materials to the industrial core",
+    "Import-substituting industrialization behind tariffs",
+    "Debt crisis and structural adjustment"
+   ],
+   "timeline": [
+    [
+     1930,
+     "Depression ends the export boom; import substitution begins"
+    ],
+    [
+     1946,
+     "Perón elected in Argentina"
+    ],
+    [
+     1964,
+     "Military coup in Brazil"
+    ],
+    [
+     1973,
+     "Coup in Chile; the neoliberal laboratory"
+    ],
+    [
+     1982,
+     "Mexico’s default starts the debt crisis"
+    ],
+    [
+     2001,
+     "Argentina defaults"
+    ]
    ]
   },
   {
    "name": "Africa after independence",
    "countries": [
-    "GHA",
-    "NGA",
-    "KEN",
-    "ZAF",
+    "BWA",
     "ETH",
-    "BWA"
+    "GHA",
+    "KEN",
+    "NGA",
+    "ZAF"
    ],
    "q": "Why did most African economies stall after the 1970s, and what explains the exceptions?",
    "works": [
@@ -1266,14 +1600,47 @@
      "type": "lecture",
      "url": "https://www.youtube.com/results?search_query=Thandika+Mkandawire+lecture+development+Africa"
     }
+   ],
+   "focus": [
+    "GHA",
+    "BWA",
+    "NGA"
+   ],
+   "model": "Commodity economies, state-led development, then adjustment",
+   "mechanisms": [
+    "Colonial economies built around a few exports",
+    "State-led development after independence",
+    "Structural adjustment and the debt trap"
+   ],
+   "timeline": [
+    [
+     1957,
+     "Ghana becomes independent"
+    ],
+    [
+     1966,
+     "Botswana becomes independent"
+    ],
+    [
+     1980,
+     "Structural adjustment begins across the continent"
+    ],
+    [
+     1994,
+     "Apartheid ends in South Africa"
+    ],
+    [
+     2005,
+     "Debt relief for the poorest countries"
+    ]
    ]
   },
   {
    "name": "Oil and the Gulf",
    "countries": [
-    "SAU",
     "ARE",
-    "IRN"
+    "IRN",
+    "SAU"
    ],
    "q": "How did oil shape states, democracy and the world economy?",
    "works": [
@@ -1298,15 +1665,51 @@
      "type": "book",
      "url": "https://openlibrary.org/search?q=Capitalism+and+Class+in+the+Gulf+Arab+States+Adam+Hanieh"
     }
+   ],
+   "focus": [
+    "SAU",
+    "IRN"
+   ],
+   "model": "Oil rents and the petro-state",
+   "mechanisms": [
+    "Oil rents flowing to the state",
+    "Nationalized oil companies",
+    "Migrant labor without citizenship"
+   ],
+   "timeline": [
+    [
+     1938,
+     "Oil found in Saudi Arabia"
+    ],
+    [
+     1960,
+     "OPEC founded"
+    ],
+    [
+     1973,
+     "The oil embargo; prices quadruple"
+    ],
+    [
+     1979,
+     "The Iranian revolution"
+    ],
+    [
+     1986,
+     "Oil prices collapse"
+    ],
+    [
+     2014,
+     "Oil prices crash again"
+    ]
    ]
   },
   {
    "name": "Nordic social democracy",
    "countries": [
-    "SWE",
-    "NOR",
     "DNK",
-    "GBR"
+    "GBR",
+    "NOR",
+    "SWE"
    ],
    "q": "How did strong unions and welfare states coexist with capitalism?",
    "works": [
@@ -1331,15 +1734,51 @@
      "type": "book",
      "url": "https://openlibrary.org/search?q=The+Three+Worlds+of+Welfare+Capitalism+G%C3%B8sta+Esping-Andersen"
     }
+   ],
+   "focus": [
+    "SWE",
+    "NOR"
+   ],
+   "model": "Strong unions, a universal welfare state, and capitalism",
+   "mechanisms": [
+    "Strong unions and centralized bargaining",
+    "A universal welfare state",
+    "Wage solidarity pushing firms to modernize"
+   ],
+   "timeline": [
+    [
+     1932,
+     "Social Democrats take power in Sweden"
+    ],
+    [
+     1938,
+     "The Saltsjöbaden agreement between unions and employers"
+    ],
+    [
+     1951,
+     "The Rehn–Meidner model"
+    ],
+    [
+     1969,
+     "Oil found off Norway"
+    ],
+    [
+     1976,
+     "The Meidner plan for worker-owned funds"
+    ],
+    [
+     1991,
+     "Sweden’s banking crisis"
+    ]
    ]
   },
   {
    "name": "The neoliberal turn and globalization",
    "countries": [
     "CHL",
+    "CHN",
     "GBR",
-    "USA",
-    "CHN"
+    "USA"
    ],
    "q": "Who built the global market order after the 1970s, and for whom?",
    "works": [
@@ -1378,7 +1817,146 @@
      "type": "book",
      "url": "https://openlibrary.org/search?q=Crashed+Adam+Tooze"
     }
+   ],
+   "focus": [
+    "CHL",
+    "GBR",
+    "CHN"
+   ],
+   "model": "The global market order after the 1970s",
+   "mechanisms": [
+    "Financial deregulation and free capital flows",
+    "Privatization and attacks on unions",
+    "Trade agreements and global supply chains"
+   ],
+   "timeline": [
+    [
+     1971,
+     "The end of Bretton Woods"
+    ],
+    [
+     1973,
+     "The coup in Chile"
+    ],
+    [
+     1979,
+     "The Volcker shock; Thatcher elected"
+    ],
+    [
+     1989,
+     "The “Washington Consensus” is named"
+    ],
+    [
+     1995,
+     "The World Trade Organization founded"
+    ],
+    [
+     2008,
+     "Global financial crisis"
+    ]
    ]
   }
- ]
+ ],
+ "heatmap": {
+  "eras": [
+   [
+    1820,
+    1870
+   ],
+   [
+    1870,
+    1913
+   ],
+   [
+    1913,
+    1950
+   ],
+   [
+    1950,
+    1973
+   ],
+   [
+    1973,
+    2000
+   ],
+   [
+    2000,
+    2022
+   ]
+  ],
+  "rows": [
+   [
+    "Western Europe and offshoots",
+    [
+     "GBR",
+     "FRA",
+     "DEU",
+     "ITA",
+     "ESP",
+     "SWE",
+     "NOR",
+     "USA",
+     "CAN",
+     "AUS"
+    ]
+   ],
+   [
+    "East Asia",
+    [
+     "JPN",
+     "KOR",
+     "TWN",
+     "CHN",
+     "IDN",
+     "VNM"
+    ]
+   ],
+   [
+    "South Asia",
+    [
+     "IND",
+     "PAK",
+     "BGD"
+    ]
+   ],
+   [
+    "Eastern Europe and Russia",
+    [
+     "RUS",
+     "POL",
+     "TUR"
+    ]
+   ],
+   [
+    "Latin America",
+    [
+     "MEX",
+     "BRA",
+     "ARG",
+     "CHL",
+     "VEN",
+     "CUB"
+    ]
+   ],
+   [
+    "Middle East and North Africa",
+    [
+     "EGY",
+     "IRN",
+     "SAU"
+    ]
+   ],
+   [
+    "Sub-Saharan Africa",
+    [
+     "NGA",
+     "GHA",
+     "KEN",
+     "ETH",
+     "ZAF",
+     "BWA"
+    ]
+   ]
+  ]
+ }
 }
