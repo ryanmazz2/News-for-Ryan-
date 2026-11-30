@@ -425,6 +425,32 @@ details.pe .items { margin-top: 8px; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; font-weight: 700; margin: 4px 0; }
 .legend-row span::before { content: "■ "; color: var(--c); }
 
+/* how economies developed */
+.sub2 { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft); }
+table.heat { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 560px; font-size: .85rem; table-layout: fixed; }
+table.heat col.c0 { width: 150px; }
+table.heat th { font-weight: 700; font-size: .75rem; color: var(--ink-soft); text-align: center; padding: 2px 4px; }
+table.heat th.era small { display: block; font-weight: 400; font-size: .68rem; }
+table.heat td { text-align: center; padding: 5px 2px; font-weight: 700; border-radius: 2px; }
+table.heat td.cn { text-align: left; font-weight: 600; white-space: nowrap; padding-right: 8px; }
+table.heat tr.go td.cn { cursor: pointer; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+table.heat tr.grp td { text-align: left; font: 400 .9rem var(--slab); color: var(--orange); padding-top: 10px; }
+.heatkey { display: flex; align-items: center; gap: 8px; font-size: .8rem; margin: 6px 0 4px; flex-wrap: wrap; }
+.heatkey .sw { display: inline-block; width: 26px; height: 14px; border: 1px solid var(--plum); vertical-align: -2px; margin-right: 2px; }
+#paths-h { margin-top: 24px; }
+.pathview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; margin-top: 8px; }
+@media (max-width: 900px) { .pathview { grid-template-columns: 1fr; } }
+.pv-q { margin: 0 0 4px; font: italic 400 1.05rem var(--text); }
+.pv-key { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: .9rem; }
+.pv-key li { display: grid; grid-template-columns: 26px 46px 1fr; gap: 6px; padding: 3px 0; border-bottom: 1.5px dotted color-mix(in srgb, var(--ink) 25%, transparent); }
+.pv-key .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--plum); color: #fff; font-size: .72rem; font-weight: 700; }
+.pv-key .y { font-weight: 700; color: var(--magenta); }
+.pv-model { margin: 0 0 8px; font: 400 1.35rem/1.15 var(--slab); }
+.pv-story h4 { margin: 12px 0 4px; font: 400 1rem var(--slab); color: var(--orange); }
+.pv-mech { margin: 0; padding-left: 18px; font-size: .95rem; }
+.pv-mech li { margin: 3px 0; }
+.pv-mech li::marker { color: var(--orange); }
+
 /* country profiles */
 .mapgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 960px) { .mapgrid { grid-template-columns: 1fr; } }
@@ -777,6 +803,35 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
       </div>
     </section>
 
+    <section class="panel" id="pe-history" data-page="political-economy" aria-labelledby="peh-h">
+      <div class="band"><h2 id="peh-h">how economies developed</h2></div>
+      <div class="inner">
+        <p class="lede">When did each country grow, and how did it get rich, stay poor or change course? First the whole world at a glance, then fourteen paths told through their turning points.</p>
+        <h3 class="minor">when each country grew</h3>
+        <p class="sub2">Average yearly growth in income per person in each era of the world economy. Tap a country to open its path.</p>
+        <div class="tablewrap"><table class="heat" id="heat"></table></div>
+        <div class="heatkey" id="heatkey"></div>
+        <h3 class="minor" id="paths-h">fourteen paths</h3>
+        <div class="tabs" id="path-tabs" role="tablist" aria-label="Development paths"></div>
+        <div class="pathview" id="pathview">
+          <div>
+            <p class="pv-q" id="pv-q"></p>
+            <div class="chart" id="pv-chart"></div>
+            <p class="sub2" id="pv-stat"></p>
+            <ol class="pv-key" id="pv-key"></ol>
+          </div>
+          <div class="pv-story">
+            <p class="pv-model" id="pv-model"></p>
+            <h4>what drove it</h4>
+            <ul class="pv-mech" id="pv-mech"></ul>
+            <h4>read</h4>
+            <ul class="items" id="pv-works"></ul>
+          </div>
+        </div>
+        <p class="src-note">Income per person from the Maddison Project Database 2023 (Bolt and van Zanden), via Our World in Data. The path charts show each country’s income per person as a share of the leading economy’s: Britain until it was overtaken around 1900, then the United States.</p>
+      </div>
+    </section>
+
     <section class="panel" id="pe-value" data-page="political-economy" aria-labelledby="pev-h">
       <div class="band"><h2 id="pev-h">theories of value and economic thought</h2></div>
       <div class="inner">
@@ -789,16 +844,6 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
       </div>
     </section>
 
-    <section class="panel" id="pe-history" data-page="political-economy" aria-labelledby="peh-h">
-      <div class="band"><h2 id="peh-h">economic history and development</h2></div>
-      <div class="inner">
-        <p class="lede">How did some economies get rich, others stay poor, and others change course? Income per person since 1820, then the canonical works on each path.</p>
-        <div class="tabs" id="mad-presets" role="tablist" aria-label="Compare countries"></div>
-        <div class="chart" id="mad-chart"></div>
-        <p class="src-note">Income per person in 2011 international dollars (adjusted for prices), on a ratio scale, so equal slopes mean equal growth rates. Source: Maddison Project Database 2023 (Bolt and van Zanden), via Our World in Data.</p>
-        <div id="pe-regions"></div>
-      </div>
-    </section>
 
     <section class="panel" id="library" data-page="library" aria-labelledby="lib-h">
       <div class="band"><h2 id="lib-h">the library</h2></div>
@@ -1733,34 +1778,103 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     };
     group("pe-schools", pe.schools);
     group("pe-debates", pe.debates);
-    // long-run chart
-    const COLORS = ["#F33322", "#AF2770", "#22668F", "#3E273A", "#D98E04", "#2F8F5B"];
-    const presets = pe.regions.filter((r) => (r.countries || []).some((c) => mad[c]));
-    function draw(codes, label) {
-      const box = $("mad-chart");
-      const series = codes.filter((c) => mad[c]).map((c, i) => ({ name: mad[c].name, color: COLORS[i % COLORS.length], points: mad[c].points.map(([y, v]) => [y + "-01-01", Math.log10(v)]) }));
-      if (mad.OWID_WRL && !codes.includes("OWID_WRL")) series.push({ name: "World", color: "#9A8F98", points: mad.OWID_WRL.points.map(([y, v]) => [y + "-01-01", Math.log10(v)]) });
-      if (!series.length) { box.replaceChildren(el("p", "empty", "The long-run data fills in at the next edition.")); return; }
-      const legend = `<div class="legend-row">${series.map((s) => `<span style="--c:${s.color}">${s.name}</span>`).join("")}</div>`;
-      box.innerHTML = `<p class="ttl">${label}</p>` + legend + lineChart(series, { h: 280, fmt: (v) => { const n = Math.pow(10, v); return "$" + (n >= 1000 ? Math.round(n / 1000) + "k" : Math.round(n)); } });
-    }
-    function drawTabs(cur) {
-      $("mad-presets").replaceChildren();
-      presets.forEach((r) => {
-        const b = el("button", null, r.name.toLowerCase()); b.type = "button"; b.setAttribute("role", "tab");
-        b.setAttribute("aria-selected", String(r === cur));
-        b.onclick = () => { drawTabs(r); draw(r.countries, r.q); };
-        $("mad-presets").append(b);
+    // ---------- how economies developed ----------
+    const series = {};
+    Object.entries(mad).forEach(([cc, v]) => { series[cc] = new Map(v.points.map(([y, x]) => [y, x])); });
+    const near = (cc, y, slack = 3) => {
+      const m = series[cc]; if (!m) return null;
+      for (let d = 0; d <= slack; d++) { if (m.has(y + d)) return m.get(y + d); if (m.has(y - d)) return m.get(y - d); }
+      return null;
+    };
+    const frontier = (y) => { const a = series.GBR && series.GBR.get(y), b = series.USA && series.USA.get(y); return a && b ? Math.max(a, b) : (a || b || null); };
+    const nameOf = (cc) => (mad[cc] && mad[cc].name) || cc;
+    const pathFor = (cc) => pe.regions.find((r) => (r.focus || []).includes(cc));
+    // the heatmap
+    const heat = pe.heatmap || { eras: [], rows: [] };
+    const mix = (c1, c2, t) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const A = h(c1), B = h(c2); return "rgb(" + A.map((x, i) => Math.round(x + (B[i] - x) * t)).join(",") + ")"; };
+    const heatColor = (g) => {
+      if (g == null) return null;
+      if (g < 0) return mix("#E9C9D9", "#AF2770", Math.min(1, -g / 1.5));
+      if (g < 2.5) return mix("#F3EEDC", "#F7A27E", g / 2.5);
+      if (g < 5) return mix("#F7A27E", "#F33322", (g - 2.5) / 2.5);
+      return mix("#F33322", "#3E273A", Math.min(1, (g - 5) / 4));
+    };
+    const ht = $("heat"); ht.replaceChildren();
+    const cg = el("colgroup"); cg.append(el("col", "c0")); heat.eras.forEach(() => cg.append(el("col"))); ht.append(cg);
+    const hr2 = el("tr"); hr2.append(el("th", null, ""));
+    const ERA_NAMES = { 1820: "early industry", 1870: "first globalization", 1913: "wars and depression", 1950: "the golden age", 1973: "crisis and neoliberalism", 2000: "the new century" };
+    heat.eras.forEach(([a0, b0]) => { const th2 = el("th", "era", `${a0}–${String(b0).slice(2)}`); th2.append(el("small", null, ERA_NAMES[a0] || "")); hr2.append(th2); });
+    const thd = el("thead"); thd.append(hr2); ht.append(thd);
+    const tbd = el("tbody");
+    heat.rows.forEach(([grp, codes]) => {
+      const gr = el("tr", "grp"), gc = el("td", null, grp.toLowerCase()); gc.colSpan = heat.eras.length + 1; gr.append(gc); tbd.append(gr);
+      codes.filter((cc) => series[cc]).forEach((cc) => {
+        const tr = el("tr"), path = pathFor(cc);
+        if (path) { tr.className = "go"; tr.onclick = () => { openPath(path); $("paths-h").scrollIntoView({ behavior: "smooth" }); }; }
+        tr.append(el("td", "cn", nameOf(cc)));
+        heat.eras.forEach(([a0, b0]) => {
+          const va = near(cc, a0), vb = near(cc, b0, b0 >= 2020 ? 4 : 3);
+          const g = va && vb ? (Math.pow(vb / va, 1 / (b0 - a0)) - 1) * 100 : null;
+          const td = el("td", null, g == null ? "" : g.toFixed(1));
+          const col = heatColor(g);
+          if (col) { td.style.background = col; td.style.color = g >= 5 || g <= -2 ? "#fff" : "#3E273A"; }
+          td.title = g == null ? "no data" : `${nameOf(cc)}, ${a0}–${b0}: ${g.toFixed(1)}% a year`;
+          tr.append(td);
+        });
+        tbd.append(tr);
       });
-    }
-    if (presets.length) { drawTabs(presets[0]); draw(presets[0].countries, presets[0].q); }
-    else $("mad-chart").replaceChildren(el("p", "empty", "The long-run data fills in at the next edition."));
-    group("pe-regions", pe.regions, (d, r) => {
-      if (!(r.countries || []).some((c) => mad[c])) return;
-      const b = el("button", "more pe-acts", "show on the chart"); b.type = "button";
-      b.onclick = () => { drawTabs(presets.find((x) => x.name === r.name)); draw(r.countries, r.q); $("mad-chart").scrollIntoView({ behavior: "smooth", block: "center" }); };
-      d.append(b);
     });
+    ht.append(tbd);
+    $("heatkey").innerHTML = [[-1.5, "shrinking"], [0.5, "0–1%"], [2, "about 2%"], [4, "about 4%"], [6.5, "6% or more"]]
+      .map(([g, t]) => `<span><span class="sw" style="background:${heatColor(g)}"></span>${t}</span>`).join("") + "<span>a year; blank where no estimate exists</span>";
+
+    // an annotated path: income as a share of the leading economy, with numbered turning points
+    const PCOL = ["#F33322", "#AF2770", "#22668F"];
+    function pathChart(r) {
+      const focus = (r.focus || []).filter((cc) => series[cc]);
+      const lines = focus.map((cc, k) => ({ cc, color: PCOL[k % 3], pts: [...series[cc].entries()].filter(([y]) => y >= 1820 && frontier(y)).map(([y, v]) => [y, (v / frontier(y)) * 100]) })).filter((l) => l.pts.length > 1);
+      if (!lines.length) return { svg: "", stat: "" };
+      const W = 640, H = 300, L = 46, R = 14, T = 14, B = 28;
+      const x0 = Math.min(...lines.map((l) => l.pts[0][0])), x1 = Math.max(...lines.map((l) => l.pts[l.pts.length - 1][0]));
+      const ymax = Math.max(110, ...lines.flatMap((l) => l.pts.map((p) => p[1])));
+      const X = (y) => L + ((y - x0) / (x1 - x0 || 1)) * (W - L - R), Y = (v) => T + (1 - v / ymax) * (H - T - B);
+      let g = "";
+      for (let v = 0; v <= ymax; v += 25) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="${v === 100 ? .45 : .13}"${v === 100 ? ' stroke-dasharray="4 3"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${v}%</text>`;
+      const step = x1 - x0 > 120 ? 25 : x1 - x0 > 60 ? 20 : 10;
+      for (let y = Math.ceil(x0 / step) * step; y <= x1; y += step) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="currentColor">${y}</text>`;
+      g += `<text x="${W - R}" y="${Y(100) - 5}" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".7">the leading economy</text>`;
+      lines.forEach((l) => { g += `<path d="${l.pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="${l.color}" stroke-width="2.6" stroke-linejoin="round"/>`; });
+      // numbered markers sit on the first focus country's line
+      const main = lines[0];
+      (r.timeline || []).forEach(([yr], i) => {
+        if (yr < x0 || yr > x1) return;
+        const p = main.pts.reduce((a, b) => (Math.abs(b[0] - yr) < Math.abs(a[0] - yr) ? b : a));
+        if (Math.abs(p[0] - yr) > 6) return;
+        g += `<g><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="9" fill="#3E273A" stroke="#F0F2E6" stroke-width="1.5"/><text x="${X(p[0])}" y="${Y(p[1]) + 3.8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${i + 1}</text></g>`;
+      });
+      const legend = `<div class="legend-row">${lines.map((l) => `<span style="--c:${l.color}">${nameOf(l.cc)}</span>`).join("")}</div>`;
+      const first = main.pts.find((p) => p[0] >= 1950) || main.pts[0], last = main.pts[main.pts.length - 1];
+      const stat = `${nameOf(main.cc)}: ${Math.round(first[1])}% of the leading economy’s income per person in ${first[0]}, ${Math.round(last[1])}% in ${last[0]}.`;
+      return { svg: legend + `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${nameOf(main.cc)} income per person as a share of the leading economy">${g}</svg>`, stat };
+    }
+    function openPath(r) {
+      [...$("path-tabs").children].forEach((b) => b.setAttribute("aria-selected", String(b.dataset.name === r.name)));
+      $("pv-q").textContent = r.q || "";
+      const c = pathChart(r);
+      $("pv-chart").innerHTML = c.svg || '<p class="empty">The long-run data fills in at the next edition.</p>';
+      $("pv-stat").textContent = c.stat;
+      const key = $("pv-key"); key.replaceChildren();
+      (r.timeline || []).forEach(([yr, txt], i) => { const li = el("li"); li.append(el("span", "n", String(i + 1)), el("span", "y", String(yr)), el("span", null, txt)); key.append(li); });
+      $("pv-model").textContent = r.model || r.name;
+      const mech = $("pv-mech"); mech.replaceChildren(); (r.mechanisms || []).forEach((m) => mech.append(el("li", null, m)));
+      const ws = $("pv-works"); ws.replaceChildren(); r.works.forEach((w) => ws.append(work(w)));
+    }
+    $("path-tabs").replaceChildren();
+    pe.regions.forEach((r) => {
+      const b = el("button", null, r.name.toLowerCase()); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.name = r.name;
+      b.onclick = () => openPath(r); $("path-tabs").append(b);
+    });
+    openPath(pe.regions.find((r) => r.name === "South Korea and Taiwan") || pe.regions[0]);
   }
 
   // ---------- world economy ----------
