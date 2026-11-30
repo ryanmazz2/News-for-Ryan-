@@ -65,7 +65,7 @@ def iso(dt):
 
 
 def get(url, headers=None, **params):
-    r = SESSION.get(url, params=params or None, timeout=25, headers=headers)
+    r = SESSION.get(url, params=params or None, timeout=15, headers=headers)
     r.raise_for_status()
     return r
 
@@ -94,7 +94,7 @@ COMMON_PATHS = ("/feed/", "/feed", "/rss", "/rss.xml", "/feed.xml", "/index.xml"
 def try_feed(url, problems=None, headers=None):
     """Return (parsed feed with entries or None, response or None)."""
     try:
-        r = SESSION.get(url, timeout=25, headers=headers or FEED_HEADERS)
+        r = SESSION.get(url, timeout=12, headers=headers or FEED_HEADERS)
     except Exception as e:  # noqa: BLE001
         if problems is not None:
             problems.append(type(e).__name__)
@@ -260,7 +260,7 @@ def fetch_rss(section, src):
 def build_rss_section(section, sources):
     days, keep = WINDOWS.get(section, (7, 40))
     cutoff = NOW - timedelta(days=days)
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(12) as pool:
         batches = list(pool.map(lambda s: fetch_rss(section, s), sources))
     seen, items = set(), []
     for item in (i for b in batches for i in b):
@@ -413,7 +413,7 @@ def gather_wiki_images():
     def run(job):
         kind, key, title = job
         return kind, key, wiki_image(title)
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         for kind, key, img in pool.map(run, jobs):
             if img:
                 out[kind][key] = img
@@ -935,10 +935,10 @@ def build_profiles():
         raise ValueError("no World Bank data")
     # the past week's economic headlines for the larger economies
     news = {}
-    for cc in HEADLINE_COUNTRIES:
+    def country_news(cc):
         c = countries.get(cc)
         if not c:
-            continue
+            return
         name = {"Russian Federation": "Russia", "Korea, Rep.": "South Korea", "Egypt, Arab Rep.": "Egypt", "Iran, Islamic Rep.": "Iran",
                 "Venezuela, RB": "Venezuela", "Viet Nam": "Vietnam", "Turkiye": "Turkey"}.get(c["name"], c["name"])
         feed, _ = try_feed(gnews_url(f'"{name}" economy when:7d'))
@@ -951,7 +951,8 @@ def build_profiles():
                               "date": iso(datetime.fromtimestamp(time.mktime(t), timezone.utc)) if t else None})
             items = [i for i in items if i["title"] and not (SPORTS.search(i["title"]) or JUNK.search(i["title"]))]
             news[cc] = merge_similar(items)[:5]
-        time.sleep(0.3)
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(country_news, HEADLINE_COUNTRIES))
     out = {"indicators": [{"group": g, "code": c, "label": l, "unit": u} for g, c, l, u in PROFILE_INDICATORS],
            "map": MAP_TABS, "countries": countries, "data": data, "news": news}
     (ROOT / "site" / "data" / "profiles.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
@@ -1002,20 +1003,19 @@ def check_texts():
     if (data / "pe.json").exists():
         pe = json.loads((data / "pe.json").read_text())
         texts += [w for grp in ("schools", "debates", "regions") for x in pe.get(grp, []) for w in x["works"] if w.get("free")]
-    broken = []
-    seen = set()
+    uniq = {}
     for t in texts:
-        if t["url"] in seen:
-            continue
-        seen.add(t["url"])
+        uniq.setdefault(t["url"], t["title"])
+    def bad(item):
+        url, title = item
         try:
-            r = SESSION.get(t["url"], timeout=20, headers=FEED_HEADERS, stream=True)
+            r = SESSION.get(url, timeout=10, headers=FEED_HEADERS, stream=True)
             r.close()
-            if r.status_code >= 400:
-                broken.append(t["title"])
+            return title if r.status_code >= 400 else None
         except Exception:  # noqa: BLE001
-            broken.append(t["title"])
-    return broken
+            return title
+    with ThreadPoolExecutor(8) as pool:
+        return [t for t in pool.map(bad, uniq.items()) if t]
 
 
 # ---------- World economy (World Bank, no key) ----------
@@ -1420,8 +1420,11 @@ def build_maddison():
     pe_path = ROOT / "site" / "data" / "pe.json"
     want = {"OWID_WRL"}
     if pe_path.exists():
-        for r in json.loads(pe_path.read_text()).get("regions", []):
+        pe = json.loads(pe_path.read_text())
+        for r in pe.get("regions", []):
             want.update(r.get("countries", []))
+        for _, codes in (pe.get("heatmap") or {}).get("rows", []):
+            want.update(codes)
     text = SESSION.get(MADDISON_URL, timeout=60, headers={"User-Agent": "Our World In Data data fetch/1.0"}).text
     rows = list(csv.reader(io.StringIO(text)))
     head, out = rows[0], {}
@@ -1466,7 +1469,9 @@ def save_back_issue(payload):
 
 
 def safe(name, fn, default=None):
-    """Run one part of the edition; if it breaks, report it and carry on."""
+    """Run one part of the edition; if it breaks, report it and carry on.
+    Each part's time is printed so slow steps show up in the Actions log."""
+    started = time.time()
     try:
         return fn()
     except Exception as e:  # noqa: BLE001
@@ -1474,6 +1479,8 @@ def safe(name, fn, default=None):
         traceback.print_exc()
         failed.append({"source": name, "section": "updater", "error": f"{type(e).__name__}: {str(e)[:100]}"})
         return default
+    finally:
+        print(f"[time] {name}: {time.time() - started:.0f}s")
 
 
 def main():
