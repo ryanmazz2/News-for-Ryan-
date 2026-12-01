@@ -199,7 +199,7 @@ nav.jump a:hover { border-color: var(--orange); }
 .aotd .links { font-weight: 700; }
 @media (max-width: 760px) { .aotd { grid-template-columns: 1fr; } }
 
-.artcols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 26px; margin-top: 18px; }
+.artcols { display: block; margin-top: 18px; }
 @media (max-width: 860px) { .artcols { grid-template-columns: 1fr; } }
 .artcols h3 { margin: 0 0 4px; font: 400 1.35rem var(--slab); text-transform: lowercase; color: var(--orange); }
 .artcols .sub { margin: 0 0 12px; font-size: .92rem; color: var(--ink-soft); }
@@ -425,6 +425,15 @@ details.pe .items { margin-top: 8px; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; font-weight: 700; margin: 4px 0; }
 .legend-row span::before { content: "■ "; color: var(--c); }
 
+/* scholarly items */
+.ess { border: 2px solid var(--orange); padding: 8px 12px 4px; margin-bottom: 14px; }
+.ess h3.minor { margin: 0 0 4px; }
+.s.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.citeacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+button.cite { font: 700 .74rem/1.5 var(--text); color: var(--ink); background: transparent; border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); padding: 0 7px; cursor: pointer; }
+button.cite:hover { border-color: var(--orange); color: var(--orange); }
+a.tag.free { text-decoration: none; }
+
 /* how economies developed */
 .sub2 { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft); }
 table.heat { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 560px; font-size: .85rem; table-layout: fixed; }
@@ -438,7 +447,10 @@ table.heat tr.grp td { text-align: left; font: 400 .9rem var(--slab); color: var
 .heatkey { display: flex; align-items: center; gap: 8px; font-size: .8rem; margin: 6px 0 4px; flex-wrap: wrap; }
 .heatkey .sw { display: inline-block; width: 26px; height: 14px; border: 1px solid var(--plum); vertical-align: -2px; margin-right: 2px; }
 #paths-h { margin-top: 24px; }
-.pathview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; margin-top: 8px; }
+.pathview { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; margin-top: 8px; }
+.pv-side h4, .pv-story h4 { margin: 12px 0 4px; font: 400 1rem var(--slab); color: var(--orange); }
+.pv-numbers summary { cursor: pointer; font: 400 1rem var(--slab); color: var(--orange); margin-top: 12px; }
+.pv-caveat { font-size: .8rem; color: var(--ink-soft); margin: 4px 0 0; }
 @media (max-width: 900px) { .pathview { grid-template-columns: 1fr; } }
 .pv-q { margin: 0 0 4px; font: italic 400 1.05rem var(--text); }
 .pv-key { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: .9rem; }
@@ -606,7 +618,7 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
 
   <main class="grid">
 
-    <section class="angel" id="angel" data-page="today" data-nosub="1" aria-label="Walter Benjamin on the angel of history">
+    <section class="angel" id="angel" data-page="culture" data-nosub="1" aria-label="Walter Benjamin on the angel of history">
       <figure class="angel-fig" id="angel-fig" aria-hidden="true"></figure>
       <blockquote class="angel-q">
         <p>There is a painting by Klee called <i>Angelus Novus</i>. An angel is depicted there who looks as though he were about to distance himself from something which he is staring at. <span class="gap" aria-hidden="true">… </span><span class="mid" id="angel-mid" hidden>His eyes are opened wide, his mouth stands open and his wings are outstretched. The Angel of History must look just so. His face is turned towards the past. Where we see the appearance of a chain of events, he sees one single catastrophe, which unceasingly piles rubble on top of rubble and hurls it before his feet. He would like to pause for a moment so fair [verweilen], to awaken the dead and to piece together what has been smashed. But a storm is blowing from Paradise, it has caught itself up in his wings and is so strong that the Angel can no longer close them. </span>The storm drives him irresistibly into the future, to which his back is turned, while the rubble-heap before him grows sky-high. <strong>That which we call progress, is this storm.</strong></p>
@@ -740,8 +752,15 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     <section class="panel" id="research" data-page="today" aria-labelledby="sch-h">
       <div class="band"><h2 id="sch-h">new research</h2><span class="tally" id="sch-tally" aria-hidden="true"></span></div>
       <div class="inner">
+        <div class="ess" id="sch-ess" hidden>
+          <h3 class="minor">this week’s essentials</h3>
+          <ul class="items" id="ess-list"></ul>
+        </div>
         <div class="tabs" id="sch-tabs" role="tablist" aria-label="Research sections"></div>
-        <div class="find"><label class="vh" for="sch-src">Filter by journal</label><select id="sch-src"></select></div>
+        <div class="find two">
+          <label class="vh" for="sch-theme">Theme</label><select id="sch-theme"><option value="">all themes</option></select>
+          <label class="vh" for="sch-src">Filter by journal</label><select id="sch-src"></select>
+        </div>
         <ul class="items" id="sch-list"></ul>
         <button class="more" id="sch-more" hidden>show more</button>
       </div>
@@ -777,11 +796,6 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
             <p class="sub">Public-domain works from the Art Institute of Chicago, the Met and the Cleveland Museum of Art. A new selection every edition.</p>
             <div class="cards" id="museum-cards"></div>
           </div>
-          <div>
-            <h3>radical art now</h3>
-            <p class="sub">The latest from artist collectives and political-graphics archives.</p>
-            <ul class="now" id="artnow-list"></ul>
-          </div>
         </div>
       </div>
     </section>
@@ -814,18 +828,25 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
         <h3 class="minor" id="paths-h">fourteen paths</h3>
         <div class="tabs" id="path-tabs" role="tablist" aria-label="Development paths"></div>
         <div class="pathview" id="pathview">
-          <div>
-            <p class="pv-q" id="pv-q"></p>
-            <div class="chart" id="pv-chart"></div>
-            <p class="sub2" id="pv-stat"></p>
-            <ol class="pv-key" id="pv-key"></ol>
-          </div>
           <div class="pv-story">
+            <p class="pv-q" id="pv-q"></p>
             <p class="pv-model" id="pv-model"></p>
             <h4>what drove it</h4>
             <ul class="pv-mech" id="pv-mech"></ul>
-            <h4>read</h4>
+            <h4>historical-materialist accounts</h4>
+            <ul class="items" id="pv-hm"></ul>
+            <h4>more reading</h4>
             <ul class="items" id="pv-works"></ul>
+          </div>
+          <div class="pv-side">
+            <h4>turning points</h4>
+            <ol class="pv-key" id="pv-key"></ol>
+            <details class="pv-numbers" open>
+              <summary>the numbers</summary>
+              <div class="chart" id="pv-chart"></div>
+              <p class="sub2" id="pv-stat"></p>
+              <p class="pv-caveat">Income per person measures market output, not how it was produced or who received it. It misses class relations, unpaid work, coercion and ecological cost, and estimates before 1900 are partly guesswork. Read it as evidence for the accounts on the left, not a substitute for them.</p>
+            </details>
           </div>
         </div>
         <p class="src-note">Income per person from the Maddison Project Database 2023 (Bolt and van Zanden), via Our World in Data. The path charts show each country’s income per person as a share of the leading economy’s: Britain until it was overtaken around 1900, then the United States.</p>
@@ -1443,7 +1464,7 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     };
   }
   function showSections(sec, label) {
-    news.load(sec); sch.load(sec); strikes.load(sec.strikes); showLeft(sec);
+    news.load(sec); sch.load(sec); strikes.load(sec.strikes); showLeft(sec); showEssentials(sec);
     const v = $("viewing");
     if (label) {
       v.replaceChildren(`You’re reading back issue ${label}.`);
@@ -1839,7 +1860,8 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
       const ymax = Math.max(110, ...lines.flatMap((l) => l.pts.map((p) => p[1])));
       const X = (y) => L + ((y - x0) / (x1 - x0 || 1)) * (W - L - R), Y = (v) => T + (1 - v / ymax) * (H - T - B);
       let g = "";
-      for (let v = 0; v <= ymax; v += 25) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="${v === 100 ? .45 : .13}"${v === 100 ? ' stroke-dasharray="4 3"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${v}%</text>`;
+      const ystep = ymax > 320 ? 100 : ymax > 170 ? 50 : 25;
+      for (let v = 0; v <= ymax; v += ystep) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="${v === 100 ? .45 : .13}"${v === 100 ? ' stroke-dasharray="4 3"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${v}%</text>`;
       const step = x1 - x0 > 120 ? 25 : x1 - x0 > 60 ? 20 : 10;
       for (let y = Math.ceil(x0 / step) * step; y <= x1; y += step) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="currentColor">${y}</text>`;
       g += `<text x="${W - R}" y="${Y(100) - 5}" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".7">the leading economy</text>`;
@@ -1867,7 +1889,9 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
       (r.timeline || []).forEach(([yr, txt], i) => { const li = el("li"); li.append(el("span", "n", String(i + 1)), el("span", "y", String(yr)), el("span", null, txt)); key.append(li); });
       $("pv-model").textContent = r.model || r.name;
       const mech = $("pv-mech"); mech.replaceChildren(); (r.mechanisms || []).forEach((m) => mech.append(el("li", null, m)));
-      const ws = $("pv-works"); ws.replaceChildren(); r.works.forEach((w) => ws.append(work(w)));
+      const hm = $("pv-hm"); hm.replaceChildren(); (r.hm || []).forEach((w) => hm.append(work(w)));
+      const hmTitles = new Set((r.hm || []).map((w) => w.title));
+      const ws = $("pv-works"); ws.replaceChildren(); r.works.filter((w) => !hmTitles.has(w.title)).forEach((w) => ws.append(work(w)));
     }
     $("path-tabs").replaceChildren();
     pe.regions.forEach((r) => {
@@ -2027,6 +2051,54 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     draw();
   }
 
+  // ---------- scholarly items ----------
+  function citeText(it, style) {
+    const au = it.authors || [], yr = (it.date || "").slice(0, 4), link = it.doi ? "https://doi.org/" + it.doi : it.url;
+    if (style === "bib") {
+      const key = ((au[0] || "anon").split(" ").slice(-1)[0] + yr + (it.title.split(" ")[0] || "")).replace(/[^A-Za-z0-9]/g, "");
+      return `@article{${key},\n  author = {${au.join(" and ")}},\n  title = {${it.title}},\n  journal = {${it.source}},\n  year = {${yr}},` + (it.doi ? `\n  doi = {${it.doi}},` : "") + `\n  url = {${link}}\n}`;
+    }
+    const names = au.length > 2 ? au.slice(0, -1).join(", ") + ", and " + au[au.length - 1] : au.join(" and ");
+    return `${names ? names + ". " : ""}${yr ? yr + ". " : ""}“${it.title}.” ${it.source}. ${link}`;
+  }
+  function copyBtn(label, text) {
+    const b = el("button", "cite", label); b.type = "button";
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(text); b.textContent = "copied ✓"; }
+      catch (e) { const ta = el("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); b.textContent = "copied ✓"; }
+      setTimeout(() => { b.textContent = label; }, 1500);
+    };
+    return b;
+  }
+  function scholarlyExtras(li, t, m, item) {
+    if (item.oa) { const f = el("a", "tag free", "free PDF"); f.href = item.oa; f.target = "_blank"; f.rel = "noopener"; t.insertBefore(f, t.querySelector(".save")); }
+    if (item.cited) m.append(` · cited ${item.cited.toLocaleString("en")} time${item.cited === 1 ? "" : "s"}`);
+    if (item.theme && item.theme !== "other") m.append(" · " + item.theme);
+    if (item.summary) {
+      const ab = el("div", "s abs clamp3", item.summary);
+      const tg = el("button", "cite", "full abstract"); tg.type = "button";
+      tg.onclick = () => { const open = ab.classList.toggle("clamp3"); tg.textContent = open ? "full abstract" : "shorter"; };
+      li.append(ab);
+      const acts = el("div", "citeacts"); if (item.summary.length > 240) acts.append(tg);
+      acts.append(copyBtn("cite", citeText(item)), copyBtn("BibTeX", citeText(item, "bib")));
+      li.append(acts);
+    } else {
+      const acts = el("div", "citeacts"); acts.append(copyBtn("cite", citeText(item)), copyBtn("BibTeX", citeText(item, "bib"))); li.append(acts);
+    }
+    return li;
+  }
+  function showEssentials(sec) {
+    const pool = ["journals", "papers", "scholars", "debates", "scholarship"].flatMap((k) => sec[k] || []);
+    const seen = new Set(), now = Date.now();
+    const score = (x) => (x.scholar ? 3 : 0) + (x.debate ? 2 : 0) + (x.oa ? 1.2 : 0) + Math.log10((x.cited || 0) + 1)
+      + (x.date && now - Date.parse(x.date) < 30 * 864e5 ? 1 : 0) + (x.summary ? 0.5 : 0);
+    const top = pool.filter((x) => { const k = x.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => score(b) - score(a)).slice(0, 5);
+    $("sch-ess").hidden = !top.length;
+    const ul = $("ess-list"); ul.replaceChildren();
+    top.forEach((x) => { const li = renderItem(x, true); li.querySelectorAll(".abs, .citeacts, .who").forEach((n) => n.remove()); ul.append(li); });
+  }
+
   // ---------- headline and research lists ----------
   function renderItem(item, scholarly) {
     const li = el("li"), t = el("div", "t");
@@ -2046,16 +2118,18 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     }
     li.append(m);
     if (item.authors && item.authors.length) li.append(el("div", "who", "by " + item.authors.join(", ")));
+    if (scholarly) return scholarlyExtras(li, t, m, item);
     if (item.summary) li.append(el("div", "s", item.summary));
     return li;
   }
-  function makeStream({ tabs, tabsEl, listEl, moreEl, filterEl, tallyEl, scholarly, filterKind, kindEl, sortEl, beatEl }) {
+  function makeStream({ tabs, tabsEl, listEl, moreEl, filterEl, tallyEl, scholarly, filterKind, kindEl, sortEl, beatEl, themeEl }) {
     let current = tabs[0][0], shown = PAGE, data = {};
     function items() {
       let list = data[current] || [];
       if (!scholarly) { const m = getMuted(); if (m.length) list = list.filter((x) => !m.includes(x.source)); }
       if (kindEl && kindEl.value) list = list.filter((x) => (x.kind || "newsroom") === kindEl.value);
       if (beatEl && beatEl.value) list = list.filter((x) => (x.beats || []).includes(beatEl.value));
+      if (themeEl && themeEl.value) list = list.filter((x) => x.theme === themeEl.value);
       if (sortEl && sortEl.value === "top" && list.some((x) => x.score != null)) list = [...list].sort((a, b) => (b.score || 0) - (a.score || 0));
       const q = filterEl.value.trim().toLowerCase();
       if (q && filterKind === "search") list = list.filter((x) => (x.title + " " + (x.summary || "") + " " + x.source).toLowerCase().includes(q));
@@ -2091,7 +2165,7 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     }
     filterEl.addEventListener(filterKind === "search" ? "input" : "change", () => { shown = PAGE; render(); });
     if (kindEl) kindEl.addEventListener("change", () => { shown = PAGE; render(); });
-    [sortEl, beatEl].forEach((x) => x && x.addEventListener("change", () => { shown = PAGE; render(); }));
+    [sortEl, beatEl, themeEl].forEach((x) => x && x.addEventListener("change", () => { shown = PAGE; render(); }));
     moreEl.onclick = () => { shown += PAGE; render(); };
     function fillBeats() {
       if (!beatEl) return;
@@ -2101,10 +2175,18 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
       [...names].sort().forEach((b) => beatEl.add(new Option(b, b)));
       beatEl.value = names.has(keep) ? keep : "";
     }
-    return { load(d) { data = d; drawTabs(); fillSources(); fillBeats(); render(); }, render };
+    function fillThemes() {
+      if (!themeEl) return;
+      const keep = themeEl.value, names = new Set();
+      tabs.forEach(([k]) => (data[k] || []).forEach((x) => x.theme && x.theme !== "other" && names.add(x.theme)));
+      themeEl.replaceChildren(new Option("all themes", ""));
+      [...names].sort().forEach((n) => themeEl.add(new Option(n, n)));
+      themeEl.value = names.has(keep) ? keep : "";
+    }
+    return { load(d) { data = d; drawTabs(); fillSources(); fillBeats(); fillThemes(); render(); }, render };
   }
   const news = makeStream({ tabs: NEWS, tabsEl: $("news-tabs"), listEl: $("news-list"), moreEl: $("news-more"), filterEl: $("news-q"), tallyEl: $("news-tally"), scholarly: false, filterKind: "search", kindEl: $("news-kind"), sortEl: $("news-sort"), beatEl: $("news-beat") });
-  const sch = makeStream({ tabs: SCH, tabsEl: $("sch-tabs"), listEl: $("sch-list"), moreEl: $("sch-more"), filterEl: $("sch-src"), tallyEl: $("sch-tally"), scholarly: true, filterKind: "source" });
+  const sch = makeStream({ tabs: SCH, tabsEl: $("sch-tabs"), listEl: $("sch-list"), moreEl: $("sch-more"), filterEl: $("sch-src"), tallyEl: $("sch-tally"), scholarly: true, filterKind: "source", themeEl: $("sch-theme") });
   const strikes = makeList($("str-list"), $("str-more"), $("str-tally"), "No strike stories in the past week.");
 
   const releases = makeList($("rel-list"), $("rel-more"), $("rel-tally"), "Releases fill in at the next edition.");
@@ -2123,7 +2205,7 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     showText(feed && feed.broken_texts);
     if (!feed) {
       $("status").textContent = "no edition yet: run the “Update site” workflow on GitHub";
-      showSections({}, null); showMuseums([]); showArtNow([]); showDash([]); showListen({}); setupBackIssues({});
+      showSections({}, null); showMuseums([]); showDash([]); showListen({}); setupBackIssues({});
       showWorld(null); showCalendar([]); releases.load([]); showShelf(null); showAngel(); feedReady();
       showBoard([]); showShares(null); showDebt(null); showLibrary(null);
       return;
@@ -2134,7 +2216,7 @@ footer ul { margin: 6px 0 0; padding-left: 20px; font-size: .88rem; }
     showAngel();
     s.debates = (feed.debates || []).flatMap((d) => (d.items || []).map((x) => ({ ...x, debate: d.label })))
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    showSections(s, null); showMuseums(s.museums); showArtNow(s.artnow); showDash(feed.dashboard); showListen(s);
+    showSections(s, null); showMuseums(s.museums); showDash(feed.dashboard); showListen(s);
     showWorld(feed.world); showCalendar(feed.calendar); releases.load(s.releases); showShelf(feed.shelf);
     showBoard(feed.indicators); showShares(feed.shares); showDebt(feed.debt); showLibrary(feed.shelf);
     setupBackIssues(s);
