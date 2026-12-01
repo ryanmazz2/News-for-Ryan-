@@ -207,7 +207,8 @@ def crossref_prefix_items(section, src):
             continue
         authors = [" ".join(filter(None, [a.get("given"), a.get("family")])) for a in w.get("author", [])][:4]
         out.append({"title": title, "url": w.get("URL"), "source": src["name"], "date": iso(crossref_date(w)),
-                    "authors": [a for a in authors if a], "summary": clean(w.get("abstract")), "kind": src.get("kind", "independent")})
+                    "authors": [a for a in authors if a], "summary": clean(w.get("abstract"), 900), "kind": src.get("kind", "independent"),
+                    "doi": w.get("DOI"), "cited": w.get("is-referenced-by-count", 0)})
     return out
 
 
@@ -316,7 +317,9 @@ def fetch_journal(j):
             "source": j["name"],
             "date": iso(crossref_date(w)),
             "authors": [a for a in authors if a],
-            "summary": clean(w.get("abstract")),
+            "summary": clean(w.get("abstract"), 900),
+            "doi": w.get("DOI"),
+            "cited": w.get("is-referenced-by-count", 0),
         })
         if len(out) >= PER_JOURNAL:
             break
@@ -367,8 +370,10 @@ def fetch_openalex(terms, since):
             "source": venue,
             "date": (w.get("publication_date") or "") + "T00:00:00Z",
             "authors": [a["author"]["display_name"] for a in w.get("authorships", [])[:4] if a.get("author")],
-            "summary": clean(rebuild_abstract(w.get("abstract_inverted_index"))),
-            "cited_by": w.get("cited_by_count", 0),
+            "summary": clean(rebuild_abstract(w.get("abstract_inverted_index")), 900),
+            "cited": w.get("cited_by_count", 0),
+            "doi": (w.get("doi") or "").replace("https://doi.org/", "") or None,
+            "oa": ((w.get("open_access") or {}).get("oa_url")),
         })
     return out
 
@@ -1247,7 +1252,8 @@ def build_shelf():
             pe_path = ROOT / "site" / "data" / "pe.json"
             if pe_path.exists():
                 pe = json.loads(pe_path.read_text())
-                pe_works = {w["title"]: w for grp in ("schools", "debates", "regions") for x in pe.get(grp, []) for w in x["works"] if w.get("author")}
+                pe_works = {w["title"]: w for grp in ("schools", "debates", "regions") for x in pe.get(grp, [])
+                            for w in x["works"] + x.get("hm", []) if w.get("author")}
                 shelf["pe_read"] = [t for t, w in pe_works.items() if lib_read(w)]
             shelf["library_toread"] = [t["title"] for sch in lib.get("schools", []) for t in sch["texts"]
                                        if t["title"] not in shelf["library_read"]
@@ -1279,7 +1285,9 @@ def _work_item(w, **extra):
     return {"title": clean(w.get("display_name"), 240), "url": w.get("doi") or loc.get("landing_page_url") or w.get("id"),
             "source": venue, "date": (w.get("publication_date") or "") + "T00:00:00Z",
             "authors": [a["author"]["display_name"] for a in w.get("authorships", [])[:4] if a.get("author")],
-            "summary": clean(rebuild_abstract(w.get("abstract_inverted_index"))), **extra}
+            "summary": clean(rebuild_abstract(w.get("abstract_inverted_index")), 900),
+            "cited": w.get("cited_by_count", 0), "doi": (w.get("doi") or "").replace("https://doi.org/", "") or None,
+            "oa": ((w.get("open_access") or {}).get("oa_url")), **extra}
 
 
 def build_scholars():
@@ -1446,6 +1454,58 @@ def build_maddison():
     return len(out)
 
 
+# ---------- Scholarship: free copies and themes ----------
+
+def find_free_copies(items):
+    """Ask Unpaywall whether a legal open-access copy exists for each DOI."""
+    todo = [i for i in items if i.get("doi") and not i.get("oa")][:200]
+    if not todo or not EMAIL:
+        return 0
+    def look(it):
+        try:
+            r = SESSION.get("https://api.unpaywall.org/v2/" + requests.utils.quote(it["doi"]), params={"email": EMAIL}, timeout=12)
+            if r.status_code == 200:
+                best = (r.json() or {}).get("best_oa_location") or {}
+                it["oa"] = best.get("url_for_pdf") or best.get("url")
+        except Exception:  # noqa: BLE001
+            pass
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(look, todo))
+    n = sum(1 for i in todo if i.get("oa"))
+    print(f"free copies: {n} of {len(todo)} found")
+    return n
+
+
+THEMES = [
+    ("value and crisis", r"\b(value|surplus|profit|crisis|crises|accumulation|capital|money|finance|financial|credit|debt|interest|price|wage|exploitation|commodity|rent)"),
+    ("imperialism and development", r"\b(imperial\w*|colonial\w*|develop\w*|dependen\w*|periphery|global south|unequal exchange|world.system|third world|extractiv\w*)"),
+    ("labor and class", r"\b(labou?r|worker\w*|union\w*|strike\w*|class|proletari\w*|employment|precari\w*|work)"),
+    ("race and empire", r"\b(race|racial|racism|slavery|black|indigenous|settler|caste|ethnic\w*)"),
+    ("gender and social reproduction", r"\b(gender|women|feminis\w*|social reproduction|care|household|domestic|sexual\w*|queer)"),
+    ("ecology", r"\b(ecolog\w*|climate|environment\w*|nature|carbon|fossil|energy|metabolic|degrowth|agrarian|land)"),
+    ("state, law and politics", r"\b(state|law|legal|democra\w*|party|parties|politic\w*|populis\w*|fascis\w*|war|police|prison)"),
+    ("history and historiography", r"\b(histor\w*|century|revolution\w*|transition|feudal\w*|archive\w*|biograph\w*)"),
+    ("philosophy and culture", r"\b(philosoph\w*|dialectic\w*|hegel\w*|ideolog\w*|culture|cultural|aesthetic\w*|art|literat\w*|theory)"),
+]
+_THEME_RX = [(n, re.compile(rx, re.I)) for n, rx in THEMES]
+
+
+def theme_of(it):
+    text = it["title"] + " " + it["title"] + " " + (it.get("summary") or "")   # the title counts double
+    scores = [(len(rx.findall(text)), n) for n, rx in _THEME_RX]
+    best = max(scores)
+    return best[1] if best[0] else "other"
+
+
+def tag_scholarship(sections, debates):
+    pool = [i for k in ("journals", "papers", "scholars", "scholarship", "reviews") for i in sections.get(k, [])]
+    pool += [i for d in (debates or []) for i in d.get("items", [])]
+    find_free_copies(pool)
+    for i in pool:
+        i["theme"] = theme_of(i)
+    return len(pool)
+
+
 # ---------- Back issues ----------
 
 def save_back_issue(payload):
@@ -1536,6 +1596,7 @@ def main():
     indicators = safe("markets & indicators", build_indicators, [])
     sections["scholars"] = safe("scholars", build_scholars, [])
     debates = safe("debates", build_debates, [])
+    safe("free copies and themes", lambda: tag_scholarship(sections, debates))
     prices = safe("global prices", lambda: build_dashboard(GLOBAL_PRICES, "global prices"), [])
     shares = safe("profits vs. wages", build_shares)
     safe("country profiles", build_profiles)
