@@ -427,20 +427,6 @@
         "no_google": true
       }
     ],
-    "artnow": [
-      {
-        "name": "Justseeds",
-        "url": "https://justseeds.org/feed/"
-      },
-      {
-        "name": "Amplifier",
-        "url": "https://amplifier.org/feed/"
-      },
-      {
-        "name": "Interference Archive",
-        "url": "https://interferencearchive.org/feed/"
-      }
-    ],
     "podcasts": [
       {
         "name": "The Dig",
